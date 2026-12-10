@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLS TRIPLE · estúdio indie de jogos</title>
+<meta name="description" content="SLS TRIPLE: estúdio indie de uma pessoa só, se divertindo e criando jogos em pixel art. WALLSTREET ROGUES e DAM DAM DAM SLAYER: All-In.">
+<meta property="og:title" content="SLS TRIPLE">
+<meta property="og:description" content="Estúdio indie de uma pessoa só, se divertindo e criando jogos. Pixel art, neon e muita aposta.">
+<meta property="og:image" content="https://sls-triple.github.io/img/logo_sls_triple_x4.png">
+<link rel="icon" type="image/png" href="img/logo_sls_triple_x4.png">
+<style>
+  @font-face { font-family: "Jersey 10"; src: url("fonts/Jersey10-Regular.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Silkscreen"; src: url("fonts/Silkscreen-Regular.ttf") format("truetype"); font-display: swap; }
+
+  /* Paleta DamDamDam Neon 32 */
+  :root {
+    --noite-0: #0d0614; --noite-1: #170b26; --noite-2: #24113d; --noite-3: #371a5c;
+    --violeta: #a66bff; --lavanda: #d9c4ff; --branco: #f6f0ff;
+    --magenta: #d6228f; --rosa: #ff3db4; --ouro: #ffc93d; --ouro-claro: #fff07a;
+    --ciano: #19d3ff; --ciano-claro: #8cf8ff; --verde: #3dff9e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--lavanda); font-family: "Jersey 10", system-ui, sans-serif; font-size: 22px; line-height: 1.35;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(214, 34, 143, .28), transparent 55%),
+      repeating-linear-gradient(45deg, rgba(55, 26, 92, .25) 0 2px, transparent 2px 14px),
+      var(--noite-0);
+    min-height: 100vh;
+  }
+  img { image-rendering: pixelated; max-width: 100%; display: block; }
+  a { color: var(--ciano); }
+  a:hover { color: var(--ciano-claro); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+  nav { display: flex; justify-content: flex-end; gap: 18px; padding: 16px 0; font-family: "Silkscreen", monospace; font-size: 13px; }
+  nav a { color: var(--lavanda); text-decoration: none; }
+  nav button { font: inherit; color: var(--noite-0); background: var(--ouro); border: 0; padding: 4px 10px; cursor: pointer; }
+
+  header { text-align: center; padding: 20px 0 50px; }
+  header img { width: 280px; margin: 0 auto 18px; filter: drop-shadow(0 0 18px rgba(255, 61, 180, .55)); }
+  .slogan { font-size: 34px; color: var(--branco); margin: 0; text-shadow: 0 0 12px rgba(25, 211, 255, .6); }
+  .sub { color: var(--ouro); font-family: "Silkscreen", monospace; font-size: 14px; letter-spacing: 2px; margin-top: 10px; }
+
+  section { margin: 0 0 64px; }
+  h2 { font-family: "Silkscreen", monospace; font-size: 20px; letter-spacing: 1px; color: var(--rosa); text-shadow: 0 0 10px rgba(255, 61, 180, .7); margin: 0 0 16px; }
+  .tag { display: inline-block; font-family: "Silkscreen", monospace; font-size: 11px; padding: 3px 8px; margin-bottom: 10px; color: var(--noite-0); }
+  .tag.dev { background: var(--ouro); }
+  .tag.out { background: var(--verde); }
+
+  .card { background: linear-gradient(var(--noite-1), var(--noite-2)); border: 2px solid var(--noite-3); box-shadow: 0 0 0 2px var(--noite-0), 0 0 24px rgba(166, 107, 255, .18); padding: 26px; }
+  .card h3 { font-size: 34px; color: var(--branco); margin: 0 0 8px; }
+  .card p { margin: 0 0 12px; }
+  .card ul { margin: 0 0 14px; padding-left: 22px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
+  .shots img, .wide { border: 2px solid var(--noite-3); }
+  .wide { margin: 18px 0; }
+  .logo-game { width: 520px; margin: 0 auto 14px; }
+  .made { font-family: "Silkscreen", monospace; font-size: 12px; color: var(--violeta); }
+  .note { border-left: 4px solid var(--ouro); padding: 6px 12px; color: var(--ouro-claro); background: rgba(255, 201, 61, .07); }
+
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .btn { font-family: "Silkscreen", monospace; font-size: 14px; text-decoration: none; padding: 10px 16px; border: 2px solid currentColor; }
+  .btn.play { color: var(--noite-0); background: var(--ciano); border-color: var(--ciano); box-shadow: 0 0 16px rgba(25, 211, 255, .6); }
+  .btn.play:hover { background: var(--ciano-claro); color: var(--noite-0); }
+  .btn.alt { color: var(--lavanda); }
+
+  footer { text-align: center; padding: 30px 0 40px; font-family: "Silkscreen", monospace; font-size: 11px; color: var(--violeta); border-top: 2px solid var(--noite-3); }
+
+  [lang-text] { display: none; }
+  body.pt [lang-text="pt"], body.en [lang-text="en"] { display: revert; }
+
+  @media (max-width: 640px) {
+    body { font-size: 20px; }
+    .shots { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .card h3 { font-size: 28px; }
+  }
+</style>
+</head>
+<body class="pt">
+<div class="wrap">
+  <nav>
+    <a href="#jogos"><span lang-text="pt">JOGOS</span><span lang-text="en">GAMES</span></a>
+    <a href="#sobre"><span lang-text="pt">SOBRE</span><span lang-text="en">ABOUT</span></a>
+    <a href="https://github.com/SLS-TRIPLE">GITHUB</a>
+    <button type="button" id="lang">EN</button>
+  </nav>
+
+  <header>
+    <img src="img/logo_sls_triple_x4.png" alt="SLS TRIPLE">
+    <p class="slogan" lang-text="pt">Estúdio indie de uma pessoa só, se divertindo e criando jogos.</p>
+    <p class="slogan" lang-text="en">A one-person indie studio, having fun and making games.</p>
+    <div class="sub" lang-text="pt">PIXEL ART · NEON · MUITA APOSTA</div>
+    <div class="sub" lang-text="en">PIXEL ART · NEON · A LOT OF GAMBLING</div>
+  </header>
+
+  <main id="jogos">
+    <section>
+      <h2 lang-text="pt">&gt; LANÇADO</h2><h2 lang-text="en">&gt; RELEASED</h2>
+      <div class="card">
+        <span class="tag out" lang-text="pt">JOGÁVEL NO NAVEGADOR</span><span class="tag out" lang-text="en">PLAY IN THE BROWSER</span>
+        <h3>WALLSTREET ROGUES ✞ Mercado das Almas</h3>
+        <img class="wide" src="img/wallstreet_rogues.jpg" alt="WALLSTREET ROGUES: o escritório abandonado do Purgatório Financeiro" style="image-rendering:auto">
+        <div lang-text="pt">
+          <p><b>Você morreu. Sua dívida não.</b> Roguelike de trading em pixel art. Você acorda no Purgatório Financeiro com uma dívida impagável e só um jeito de sair: operar o mercado das almas e sobreviver 10 ciclos.</p>
+          <ul>
+            <li>Mercado vivo, com preços em tempo real, notícias no ticker e eventos que viram o jogo.</li>
+            <li>Dezenas de entidades instáveis, cada uma com personalidade e riscos próprios, e a Yumi acompanhando cada decisão.</li>
+            <li>Multiplayer local e online, ranking global e 4 idiomas.</li>
+          </ul>
+        </div>
+        <div lang-text="en">
+          <p><b>You died. Your debt didn't.</b> A pixel art trading roguelike. You wake up in the Financial Purgatory with an unpayable debt and only one way out: trade the soul market and survive 10 cycles.</p>
+          <ul>
+            <li>A living market, with real-time prices, a news ticker and game-changing events.</li>
+            <li>Dozens of unstable entities, each with its own personality and risks, and Yumi watching every decision.</li>
+            <li>Local and online multiplayer, a global leaderboard and 4 languages.</li>
+          </ul>
+        </div>
+        <div class="made">JavaScript · HTML/CSS · Supabase · 2026</div>
+        <div class="btns">
+          <a class="btn play" href="https://sls-triple.github.io/WALLSTREET-ROGUES/"><span lang-text="pt">▶ JOGAR AGORA</span><span lang-text="en">▶ PLAY NOW</span></a>
+          <a class="btn alt" href="https://github.com/SLS-TRIPLE/WALLSTREET-ROGUES"><span lang-text="pt">CÓDIGO</span><span lang-text="en">SOURCE</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 lang-text="pt">&gt; EM DESENVOLVIMENTO</h2><h2 lang-text="en">&gt; IN DEVELOPMENT</h2>
+      <div class="card">
+        <span class="tag dev" lang-text="pt">EM BREVE</span><span class="tag dev" lang-text="en">COMING SOON</span>
+        <img class="logo-game" src="img/logo_dam_dam_dam_slayer_x4.png" alt="DAM DAM DAM SLAYER: All-In">
+        <div lang-text="pt">
+          <p>Roguelike de ação top-down passado dentro de um cassino neon. Lisquim, apostador fanático, foi convidado por <b>Strauss, o Deus das Apostas</b>, para jogar no cassino dele. Para chegar à Cobertura dos Deuses, precisa vencer os 7 campeões da Casa, um por pecado capital.</p>
+          <ul>
+            <li><b>Tudo é aposta:</b> itens, upgrades, vida e até a ressurreição. As chances aparecem sempre antes de você confirmar.</li>
+            <li><b>Combate agressivo:</b> dash, combo e execuções que giram um mini caça-níquel.</li>
+            <li><b>Mapa no estilo Isaac</b> com cerca de 100 salas, ondas de cobradores atacando a sua Mesa e 9 bosses.</li>
+          </ul>
+        </div>
+        <div lang-text="en">
+          <p>A top-down action roguelike set inside a neon casino. Lisquim, a hardcore gambler, was invited by <b>Strauss, the God of Bets</b>, to play at his casino. To reach the Penthouse of the Gods, he must beat the House's 7 champions, one for each deadly sin.</p>
+          <ul>
+            <li><b>Everything is a bet:</b> items, upgrades, health and even resurrection. The odds are always shown before you confirm.</li>
+            <li><b>Aggressive combat:</b> dash, combos and executions that spin a mini slot machine.</li>
+            <li><b>An Isaac-style map</b> of about 100 rooms, debt collectors raiding your Table and 9 bosses.</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <img src="img/combate.png" alt="Combate numa sala do cassino">
+          <img src="img/mesa.png" alt="A Mesa do Lisquim, a base do jogador">
+        </div>
+        <div class="made" lang-text="pt">Godot 4 · GDScript · arte, música (electro swing) e sons feitos no estúdio</div>
+        <div class="made" lang-text="en">Godot 4 · GDScript · art, music (electro swing) and sound made in-house</div>
+        <p class="note" lang-text="pt">O código ainda é privado. Ele será aberto quando sair a primeira beta jogável.</p>
+        <p class="note" lang-text="en">The code is still private. It will open with the first playable beta.</p>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <h2 lang-text="pt">&gt; SOBRE</h2><h2 lang-text="en">&gt; ABOUT</h2>
+      <div class="card">
+        <p lang-text="pt">A SLS TRIPLE é feita por uma pessoa só: <a href="https://github.com/Barbosa-Luiz">Luiz Barbosa</a>, estudante de Economia em Brasília. O estúdio começou em 2026, com o lançamento de WALLSTREET ROGUES. Código, arte, música e efeitos sonoros são feitos aqui, sem pressa e por diversão, quase sempre sobre dinheiro, risco e a vontade de apostar só mais uma vez.</p>
+        <p lang-text="en">SLS TRIPLE is made by one person: <a href="https://github.com/Barbosa-Luiz">Luiz Barbosa</a>, an Economics student in Brasília, Brazil. The studio started in 2026 with the release of WALLSTREET ROGUES. Code, art, music and sound are all made here, slowly and for fun, almost always about money, risk and the urge to place just one more bet.</p>
+        <div class="btns">
+          <a class="btn alt" href="https://github.com/SLS-TRIPLE">GITHUB · SLS-TRIPLE</a>
+          <a class="btn alt" href="https://github.com/Barbosa-Luiz"><span lang-text="pt">QUEM FAZ</span><span lang-text="en">WHO MAKES IT</span></a>
+          <a class="btn alt" href="https://www.linkedin.com/in/luiz-eduardo-muniz-barbosa">LINKEDIN</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 SLS TRIPLE · <span lang-text="pt">fontes Jersey 10 e Silkscreen (SIL Open Font License)</span><span lang-text="en">fonts Jersey 10 and Silkscreen (SIL Open Font License)</span>
+  </footer>
+</div>
+<script>
+  const body = document.body, btn = document.getElementById("lang");
+  function setLang(l) {
+    body.className = l; document.documentElement.lang = l === "pt" ? "pt-BR" : "en";
+    btn.textContent = l === "pt" ? "EN" : "PT";
+    try { localStorage.setItem("sls-lang", l); } catch (e) {}
+  }
+  let saved = null; try { saved = localStorage.getItem("sls-lang"); } catch (e) {}
+  setLang(saved || (navigator.language && !navigator.language.startsWith("pt") ? "en" : "pt"));
+  btn.addEventListener("click", () => setLang(body.className === "pt" ? "en" : "pt"));
+</script>
+</body>
+</html>
